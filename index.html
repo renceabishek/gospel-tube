@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gospel Tube – Christian gospel videos in every language</title>
+  <meta name="description" content="Watch Christian worship songs, sermons, street preaching, missionary stories, Christian TV and kids shows from YouTube in Tamil, Hindi, Malayalam, Telugu, English, Spanish, Korean and many more languages – all in one place." />
+  <meta name="theme-color" content="#1c1917" />
+  <meta property="og:title" content="Gospel Tube" />
+  <meta property="og:description" content="Christian gospel videos in every language, in one place." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Gospel Tube home">
+      <img src="favicon.svg" alt="" width="32" height="32" />
+      <span>Gospel<b>Tube</b></span>
+    </a>
+    <form class="search" role="search" id="searchForm">
+      <input id="search" type="search" placeholder="Search songs, preachers, channels…" autocomplete="off" aria-label="Search videos" />
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+      </button>
+    </form>
+  </header>
+
+  <nav class="langbar" aria-label="Filters">
+    <div class="cats" id="cats" aria-label="Categories"></div>
+    <div class="langs" id="langs" aria-label="Languages"></div>
+  </nav>
+
+  <main>
+    <!-- Watch page (shown when a video is open) -->
+    <section id="watch" class="watch" hidden>
+      <div class="watch-main">
+        <div class="player"><div id="playerFrame"></div></div>
+        <h1 id="watchTitle"></h1>
+        <div class="watch-meta">
+          <span id="watchInfo"></span>
+          <a id="watchYoutube" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+        <p id="watchDesc" class="watch-desc"></p>
+      </div>
+      <aside class="watch-side">
+        <h2 id="upNextTitle">Up next</h2>
+        <div id="upNext" class="upnext"></div>
+      </aside>
+    </section>
+
+    <!-- Browse page -->
+    <section id="browse">
+      <div class="toolbar">
+        <h2 id="heading">Latest gospel videos</h2>
+        <label class="sort">Sort
+          <select id="sort">
+            <option value="new">Newest</option>
+            <option value="views">Most viewed</option>
+          </select>
+        </label>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>No videos found. Try another word or language.</p>
+      <div class="more-wrap"><button id="more" class="more" hidden>Show more videos</button></div>
+      <p id="status" class="status">Loading videos…</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Gospel Tube gathers Christian videos from public YouTube channels. All videos belong to their creators and play through YouTube.</p>
+    <p id="updated"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
