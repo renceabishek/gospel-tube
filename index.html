@@ -10,7 +10,7 @@
   <meta property="og:description" content="Christian gospel videos in every language, in one place." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -24,6 +24,10 @@
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
       </button>
     </form>
+    <a class="shorts-btn" href="#shorts" aria-label="Open Shorts">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.8 10.2 16 9.5l1.6-.9a3.9 3.9 0 0 0-3.6-7L6.4 5.6a3.9 3.9 0 0 0-.2 6.9l1.8.7-1.6.9a3.9 3.9 0 0 0 3.6 7l7.6-4a3.9 3.9 0 0 0 .2-6.9ZM10 15V9l5 3-5 3Z"/></svg>
+      <span>Shorts</span>
+    </a>
   </header>
 
   <nav class="langbar" aria-label="Filters">
@@ -60,6 +64,14 @@
           </select>
         </label>
       </div>
+      <p id="regionNote" class="region-note" hidden></p>
+      <div id="shelf" class="shelf" hidden>
+        <div class="shelf-head">
+          <h2>Shorts</h2>
+          <a href="#shorts" class="shelf-all">See all ›</a>
+        </div>
+        <div id="shelfRow" class="shelf-row"></div>
+      </div>
       <div id="grid" class="grid"></div>
       <p id="empty" class="empty" hidden>No videos found. Try another word or language.</p>
       <div class="more-wrap"><button id="more" class="more" hidden>Show more videos</button></div>
@@ -67,11 +79,40 @@
     </section>
   </main>
 
+  <!-- Shorts: full-screen vertical player, swipe up/down -->
+  <section id="shorts" class="shorts" hidden aria-label="Shorts">
+    <div class="shorts-top">
+      <button id="shortsClose" class="shorts-close" aria-label="Close Shorts">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
+      </button>
+      <b>Shorts</b>
+      <a id="shortsYt" class="shorts-yt" href="https://www.youtube.com/shorts" target="_blank" rel="noopener">YouTube ↗</a>
+      <select id="shortsLang" aria-label="Shorts language"></select>
+    </div>
+    <div id="shortsFeed" class="shorts-feed"></div>
+    <div class="shorts-arrows">
+      <button id="shortsUp" aria-label="Previous short">▲</button>
+      <button id="shortsDown" aria-label="Next short">▼</button>
+    </div>
+  </section>
+
+  <!-- Bottom menu for phones -->
+  <nav class="bottomnav" aria-label="Main menu">
+    <a href="#" id="navHome" class="active">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10v11h6v-6h6v6h6V10l-9-7Z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#shorts" id="navShorts">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17.8 10.2 16 9.5l1.6-.9a3.9 3.9 0 0 0-3.6-7L6.4 5.6a3.9 3.9 0 0 0-.2 6.9l1.8.7-1.6.9a3.9 3.9 0 0 0 3.6 7l7.6-4a3.9 3.9 0 0 0 .2-6.9ZM10 15V9l5 3-5 3Z"/></svg>
+      <span>Shorts</span>
+    </a>
+  </nav>
+
   <footer class="footer">
     <p>Gospel Tube gathers Christian videos from public YouTube channels. All videos belong to their creators and play through YouTube.</p>
     <p id="updated"></p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

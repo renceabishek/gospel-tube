@@ -50,9 +50,11 @@ async function fetchFeed(channel, tries = 3) {
           language: channel.language,
           category: channel.category || "Other",
           published: tag(e, "published"),
+          short: /\/shorts\//.test(attr(e, "link", "href")),
           views: Number(attr(e, "media:statistics", "views")) || 0,
           description: tag(e, "media:description").slice(0, 200),
         }))
+        .map((v) => (v.short ? { ...v, description: "" } : v))
         .filter((v) => /^[\w-]{11}$/.test(v.id));
     } catch (err) {
       if (i === tries) throw err;

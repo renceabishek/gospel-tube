@@ -6,6 +6,15 @@ Christian TV channels, Bible teaching, kids shows and Christian movies.
 
 **Live site:** https://renceabishek.github.io/gospel-tube/
 
+## Features
+
+- **Regional language, automatically:** on a first visit the site shows videos in the visitor's own language,
+  using their browser language or, if that is English, their approximate region (for example Tamil Nadu → Tamil,
+  Kerala → Malayalam, Brazil → Portuguese). The region lookup uses the free GeoJS service. Visitors can tap
+  "Show all languages" or pick any language, and their choice is remembered.
+- **Shorts:** a separate full-screen menu for YouTube Shorts. Swipe up and down on a phone; use the arrows or the
+  keyboard on a computer. Phones get a bottom menu with Home and Shorts.
+
 ## How it works
 
 - `channels.json` is the list of YouTube channels (language, category, name, channel id).
