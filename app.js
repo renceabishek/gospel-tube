@@ -46,6 +46,8 @@
   const shortThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
   const metaLine = (v) => [v.channel, formatViews(v.views), timeAgo(v.published)].filter(Boolean).join(" • ");
+  const metaHtml = (parts) => parts.filter(Boolean).map(escapeHtml).join('<span class="dot">•</span>');
+  const langLabel = (l) => (l === "All" ? "All languages" : l);
 
   // ---------- filtering ----------
   function filtered() {
@@ -69,8 +71,10 @@
           <img src="${thumb(v.id)}" alt="" loading="lazy" />
           <span class="tag">${escapeHtml(v.language)}</span>
         </div>
-        <h3 title="${escapeHtml(v.title)}">${escapeHtml(v.title)}</h3>
-        <div class="meta">${escapeHtml(metaLine(v))}</div>
+        <div class="card-body">
+          <h3 title="${escapeHtml(v.title)}">${escapeHtml(v.title)}</h3>
+          <div class="meta">${metaHtml([v.channel, formatViews(v.views), timeAgo(v.published)])}</div>
+        </div>
       </a>`;
   }
 
@@ -93,10 +97,18 @@
     $("langs").innerHTML = langs
       .map((l) => {
         const n = l === "All" ? pool.length : counts[l] || 0;
-        return `<button class="chip${l === state.lang ? " active" : ""}" data-lang="${escapeHtml(l)}">${escapeHtml(l === "All" ? "All languages" : l)}<small>${n}</small></button>`;
+        return `<button class="chip${l === state.lang ? " active" : ""}" data-lang="${escapeHtml(l)}">${escapeHtml(langLabel(l))}<small>${n}</small></button>`;
       })
       .join("");
     revealActive("langs");
+    $("langBtnText").textContent = langLabel(state.lang);
+    $("langList").innerHTML = langs
+      .map((l) => {
+        const n = l === "All" ? pool.length : counts[l] || 0;
+        return `<button class="lang-opt${l === "All" ? " all" : ""}${l === state.lang ? " active" : ""}" data-lang="${escapeHtml(l)}" data-name="${escapeHtml(l.toLowerCase())}">${escapeHtml(langLabel(l))}<small>${n.toLocaleString()}</small></button>`;
+      })
+      .join("");
+    filterLangList();
   }
 
   // Make sure the selected chip is visible in the scrolling row.
@@ -121,8 +133,7 @@
       .map(
         (v) => `
         <a class="shelf-item" href="#shorts=${v.id}">
-          <div class="sthumb"><img src="${shortThumb(v.id)}" alt="" loading="lazy" /></div>
-          <h3>${escapeHtml(v.title)}</h3>
+          <div class="sthumb"><img src="${shortThumb(v.id)}" alt="" loading="lazy" /><h3>${escapeHtml(v.title)}</h3></div>
         </a>`
       )
       .join("");
@@ -135,10 +146,13 @@
     $("grid").innerHTML = page.map(cardHtml).join("");
     $("empty").hidden = list.length > 0;
     $("more").hidden = list.length <= state.shown;
-    const what = state.cat === "All" ? "Christian videos" : state.cat;
-    let heading = state.lang === "All" ? `${what} – all languages` : `${what} – ${state.lang}`;
-    if (state.query) heading = `Results for “${state.query}” in ${heading}`;
-    $("heading").textContent = heading;
+    const what = state.cat === "All" ? (state.sort === "views" ? "Popular videos" : "Latest videos") : state.cat;
+    $("heading").textContent = state.query ? `Results for “${state.query}”` : what;
+    $("subheading").textContent = [
+      langLabel(state.lang),
+      state.query && state.cat !== "All" ? state.cat : "",
+      `${list.length.toLocaleString()} video${list.length === 1 ? "" : "s"}`,
+    ].filter(Boolean).join(" · ");
   }
 
   function openVideo(id) {
@@ -156,9 +170,13 @@
     $("playerFrame").replaceChildren(frame);
 
     $("watchTitle").textContent = v.title;
-    $("watchInfo").textContent = [v.channel, v.language, v.category, formatViews(v.views), timeAgo(v.published)].filter(Boolean).join(" • ");
+    $("watchInfo").innerHTML = metaHtml([v.channel, v.language, formatViews(v.views), timeAgo(v.published)]);
     $("watchYoutube").href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
     $("watchDesc").textContent = v.description || "";
+    $("watchDescBox").hidden = !v.description;
+    $("watchDescBox").open = false;
+    document.body.classList.add("watching");
+    setCollapsed(false);
     document.title = v.title ? `${v.title} – Gospel Tube` : "Gospel Tube";
 
     // Up next: same language first, then others; skip the current video.
@@ -171,7 +189,7 @@
         (x) => `
         <a class="mini" href="#v=${x.id}">
           <div class="thumb"><img src="${thumb(x.id)}" alt="" loading="lazy" /></div>
-          <div><h3 title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</h3><div class="meta">${escapeHtml(x.channel)}<br>${escapeHtml(timeAgo(x.published))}</div></div>
+          <div><h3 title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</h3><div class="meta">${escapeHtml(x.channel)}<br>${metaHtml([formatViews(x.views), timeAgo(x.published)])}</div></div>
         </a>`
       )
       .join("");
@@ -183,6 +201,7 @@
     $("playerFrame").replaceChildren(); // stops playback
     $("watch").hidden = true;
     $("browse").hidden = false;
+    document.body.classList.remove("watching");
     if (wasWatching) window.scrollTo({ top: state.scroll || 0 });
     document.title = "Gospel Tube – Christian gospel videos in every language";
   }
@@ -207,12 +226,11 @@
       <div class="short" data-id="${v.id}">
         <div class="short-frame">
           <img src="${shortThumb(v.id)}" alt="" loading="lazy" />
-          <button class="short-play" aria-label="Play">▶</button>
+          <button class="short-play" aria-label="Play"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></svg></button>
         </div>
         <div class="short-info">
           <h3>${escapeHtml(v.title)}</h3>
           <p>${escapeHtml([v.channel, v.language].filter(Boolean).join(" • "))}</p>
-          <a href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener">Open on YouTube ↗</a>
         </div>
       </div>`;
   }
@@ -307,6 +325,67 @@
   function stepShort(dir) {
     const feed = $("shortsFeed");
     feed.scrollBy({ top: dir * feed.clientHeight, behavior: "smooth" });
+  }
+
+  // ---------- sticky header: hide the top row while scrolling down on phones ----------
+  const phone = matchMedia("(max-width: 760px)");
+  let lastY = window.scrollY;
+  let ticking = false;
+  function setCollapsed(on) {
+    $("appbar").classList.toggle("collapsed", !!on);
+  }
+  function onScroll() {
+    const y = window.scrollY;
+    $("appbar").classList.toggle("scrolled", y > 4);
+    if (!phone.matches || document.body.classList.contains("watching") || document.activeElement === $("search")) {
+      setCollapsed(false);
+    } else if (y < 80) {
+      setCollapsed(false);
+    } else if (y > lastY + 8) {
+      setCollapsed(true);
+    } else if (y < lastY - 8) {
+      setCollapsed(false);
+    }
+    if (Math.abs(y - lastY) > 8 || y < 80) lastY = y;
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+
+  // ---------- language sheet ----------
+  function filterLangList() {
+    const q = $("langFilter").value.trim().toLowerCase();
+    $("langList").querySelectorAll(".lang-opt").forEach((b) => {
+      b.hidden = !!q && !b.dataset.name.includes(q) && !(b.dataset.lang === "All" && "all languages".includes(q));
+    });
+  }
+  function openLangSheet() {
+    const d = $("langSheet");
+    $("langFilter").value = "";
+    filterLangList();
+    if (typeof d.showModal === "function") d.showModal();
+    else d.setAttribute("open", "");
+    d.querySelector(".lang-opt.active")?.scrollIntoView({ block: "center" });
+  }
+  function closeLangSheet() {
+    const d = $("langSheet");
+    if (typeof d.close === "function") d.close();
+    else d.removeAttribute("open");
+  }
+  function chooseLanguage(lang) {
+    state.lang = lang;
+    state.autoLang = false;
+    localStorage.setItem("gt-lang", state.lang);
+    state.shown = PAGE_SIZE;
+    renderLanguages();
+    renderGrid();
+    showRegionNote();
+    goBrowse();
+    window.scrollTo({ top: 0 });
   }
 
   function setNav(which) {
@@ -433,20 +512,57 @@
 
   $("langs").addEventListener("click", (e) => {
     const btn = e.target.closest(".chip");
-    if (!btn) return;
-    state.lang = btn.dataset.lang;
-    state.autoLang = false;
-    localStorage.setItem("gt-lang", state.lang);
-    state.shown = PAGE_SIZE;
-    renderLanguages();
-    renderGrid();
-    showRegionNote();
-    goBrowse();
-    window.scrollTo({ top: 0 });
+    if (btn) chooseLanguage(btn.dataset.lang);
   });
+  $("langList").addEventListener("click", (e) => {
+    const btn = e.target.closest(".lang-opt");
+    if (!btn) return;
+    closeLangSheet();
+    chooseLanguage(btn.dataset.lang);
+  });
+  $("langFilter").addEventListener("input", filterLangList);
+  $("langFilter").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault(); // otherwise the Enter key re-opens the sheet from the focused menu button
+    const first = [...$("langList").querySelectorAll(".lang-opt")].find((b) => !b.hidden);
+    if (first) first.click();
+  });
+  $("langSheetClose").addEventListener("click", closeLangSheet);
+  $("langSheet").addEventListener("click", (e) => {
+    if (e.target === $("langSheet")) closeLangSheet(); // tap on the dimmed backdrop
+  });
+  $("langBtn").addEventListener("click", openLangSheet);
+  $("navLang").addEventListener("click", openLangSheet);
+  $("navSearch").addEventListener("click", () => {
+    if (shorts.open || !$("watch").hidden) goBrowse();
+    setCollapsed(false);
+    window.scrollTo({ top: 0 });
+    $("search").focus();
+  });
+  $("backBtn").addEventListener("click", () => {
+    goBrowse(); // returns to the list at the same scroll spot
+  });
+  $("watchShare").addEventListener("click", async () => {
+    const url = $("watchYoutube").href;
+    const title = $("watchTitle").textContent;
+    try {
+      if (navigator.share) await navigator.share({ title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        $("watchShare").querySelector("span").textContent = "Link copied";
+        setTimeout(() => ($("watchShare").querySelector("span").textContent = "Share"), 1800);
+      }
+    } catch {}
+  });
+
+  // Hide broken thumbnails so the placeholder shows instead of a broken-image icon.
+  document.addEventListener("error", (e) => {
+    if (e.target.tagName === "IMG") e.target.classList.add("broken");
+  }, true);
 
   let typing;
   $("search").addEventListener("input", (e) => {
+    $("searchClear").hidden = !e.target.value;
     clearTimeout(typing);
     typing = setTimeout(() => {
       state.query = e.target.value.trim();
@@ -455,16 +571,28 @@
       if (!$("watch").hidden) goBrowse();
     }, 200);
   });
+  $("searchClear").addEventListener("click", () => {
+    $("search").value = "";
+    $("searchClear").hidden = true;
+    state.query = "";
+    state.shown = PAGE_SIZE;
+    renderGrid();
+    $("search").focus();
+  });
   $("searchForm").addEventListener("submit", (e) => {
     e.preventDefault();
+    $("search").blur();
     state.query = $("search").value.trim();
     state.shown = PAGE_SIZE;
     renderGrid();
     goBrowse();
   });
 
-  $("sort").addEventListener("change", (e) => {
-    state.sort = e.target.value;
+  document.querySelector(".sort").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-sort]");
+    if (!btn) return;
+    state.sort = btn.dataset.sort;
+    document.querySelectorAll(".sort button").forEach((b) => b.classList.toggle("active", b === btn));
     state.shown = PAGE_SIZE;
     renderGrid();
   });
@@ -478,9 +606,11 @@
     e.preventDefault();
     state.query = "";
     $("search").value = "";
+    $("searchClear").hidden = true;
     state.shown = PAGE_SIZE;
     renderGrid();
     goBrowse();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   // Shorts controls
@@ -513,8 +643,9 @@
   });
   $("navHome").addEventListener("click", (e) => {
     e.preventDefault();
+    const wasHome = !shorts.open && $("watch").hidden;
     goBrowse();
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: wasHome ? "smooth" : "auto" });
   });
 
   window.addEventListener("hashchange", route);
@@ -550,6 +681,7 @@
       route();
     })
     .catch((err) => {
+      $("status").innerHTML = "";
       $("status").textContent = "Sorry, the videos could not be loaded. Please refresh the page. (" + err.message + ")";
     });
 })();

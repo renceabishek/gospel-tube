@@ -2,82 +2,137 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Gospel Tube – Christian gospel videos in every language</title>
   <meta name="description" content="Watch Christian worship songs, sermons, street preaching, missionary stories, Christian TV and kids shows from YouTube in Tamil, Hindi, Malayalam, Telugu, English, Spanish, Korean and many more languages – all in one place." />
-  <meta name="theme-color" content="#1c1917" />
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#110f0d" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="Gospel Tube" />
   <meta property="og:description" content="Christian gospel videos in every language, in one place." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Gospel Tube home">
-      <img src="favicon.svg" alt="" width="32" height="32" />
-      <span>Gospel<b>Tube</b></span>
-    </a>
-    <form class="search" role="search" id="searchForm">
-      <input id="search" type="search" placeholder="Search songs, preachers, channels…" autocomplete="off" aria-label="Search videos" />
-      <button type="submit" aria-label="Search">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+  <!-- One sticky header: brand + search on top, categories and languages below.
+       On phones the top row slides away while scrolling down; the menus stay pinned. -->
+  <header class="appbar" id="appbar">
+    <div class="topbar">
+      <button class="icon-btn back-btn" id="backBtn" aria-label="Back to videos">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
       </button>
-    </form>
-    <a class="shorts-btn" href="#shorts" aria-label="Open Shorts">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.8 10.2 16 9.5l1.6-.9a3.9 3.9 0 0 0-3.6-7L6.4 5.6a3.9 3.9 0 0 0-.2 6.9l1.8.7-1.6.9a3.9 3.9 0 0 0 3.6 7l7.6-4a3.9 3.9 0 0 0 .2-6.9ZM10 15V9l5 3-5 3Z"/></svg>
-      <span>Shorts</span>
-    </a>
+      <a class="brand" href="#" aria-label="Gospel Tube home">
+        <img src="favicon.svg" alt="" width="30" height="30" />
+        <span>Gospel<b>Tube</b></span>
+      </a>
+      <form class="search" role="search" id="searchForm">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+        <input id="search" type="search" placeholder="Search songs, preachers, channels" autocomplete="off" enterkeyhint="search" aria-label="Search videos" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+      </form>
+      <button class="lang-btn" id="langBtn" aria-label="Choose language">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2H8a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8Zm4 12a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg>
+        <span id="langBtnText">All languages</span>
+      </button>
+      <a class="shorts-btn" href="#shorts" aria-label="Open Shorts">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.8 10.2 16 9.5l1.6-.9a3.9 3.9 0 0 0-3.6-7L6.4 5.6a3.9 3.9 0 0 0-.2 6.9l1.8.7-1.6.9a3.9 3.9 0 0 0 3.6 7l7.6-4a3.9 3.9 0 0 0 .2-6.9ZM10 15V9l5 3-5 3Z"/></svg>
+        <span>Shorts</span>
+      </a>
+    </div>
+    <nav class="filters" aria-label="Filters">
+      <div class="cats" id="cats" aria-label="Categories"></div>
+      <div class="langs" id="langs" aria-label="Languages"></div>
+    </nav>
   </header>
-
-  <nav class="langbar" aria-label="Filters">
-    <div class="cats" id="cats" aria-label="Categories"></div>
-    <div class="langs" id="langs" aria-label="Languages"></div>
-  </nav>
 
   <main>
     <!-- Watch page (shown when a video is open) -->
     <section id="watch" class="watch" hidden>
       <div class="watch-main">
         <div class="player"><div id="playerFrame"></div></div>
-        <h1 id="watchTitle"></h1>
-        <div class="watch-meta">
-          <span id="watchInfo"></span>
-          <a id="watchYoutube" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        <div class="watch-body">
+          <h1 id="watchTitle"></h1>
+          <div class="watch-meta">
+            <span id="watchInfo"></span>
+          </div>
+          <div class="watch-actions">
+            <a id="watchYoutube" class="pill-btn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+              YouTube
+            </a>
+            <button id="watchShare" class="pill-btn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 4.2L15 18a3 3 0 1 0 3-2Z"/></svg>
+              <span>Share</span>
+            </button>
+          </div>
+          <details class="watch-desc" id="watchDescBox">
+            <summary>Description</summary>
+            <p id="watchDesc"></p>
+          </details>
         </div>
-        <p id="watchDesc" class="watch-desc"></p>
       </div>
       <aside class="watch-side">
-        <h2 id="upNextTitle">Up next</h2>
+        <h2 id="upNextTitle" class="section-title">Up next</h2>
         <div id="upNext" class="upnext"></div>
       </aside>
     </section>
 
     <!-- Browse page -->
     <section id="browse">
-      <div class="toolbar">
-        <h2 id="heading">Latest gospel videos</h2>
-        <label class="sort">Sort
-          <select id="sort">
-            <option value="new">Newest</option>
-            <option value="views">Most viewed</option>
-          </select>
-        </label>
-      </div>
       <p id="regionNote" class="region-note" hidden></p>
       <div id="shelf" class="shelf" hidden>
-        <div class="shelf-head">
-          <h2>Shorts</h2>
-          <a href="#shorts" class="shelf-all">See all ›</a>
+        <div class="section-head">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="var(--accent)" d="M17.8 10.2 16 9.5l1.6-.9a3.9 3.9 0 0 0-3.6-7L6.4 5.6a3.9 3.9 0 0 0-.2 6.9l1.8.7-1.6.9a3.9 3.9 0 0 0 3.6 7l7.6-4a3.9 3.9 0 0 0 .2-6.9ZM10 15V9l5 3-5 3Z"/></svg>
+            Shorts
+          </h2>
+          <a href="#shorts" class="see-all">See all</a>
         </div>
         <div id="shelfRow" class="shelf-row"></div>
       </div>
+      <div class="toolbar">
+        <div>
+          <h2 id="heading" class="section-title">Latest videos</h2>
+          <p id="subheading" class="subheading"></p>
+        </div>
+        <div class="sort" role="group" aria-label="Sort videos">
+          <button data-sort="new" class="active">Newest</button>
+          <button data-sort="views">Popular</button>
+        </div>
+      </div>
       <div id="grid" class="grid"></div>
-      <p id="empty" class="empty" hidden>No videos found. Try another word or language.</p>
+      <div id="empty" class="empty" hidden>
+        <p><b>No videos found.</b></p>
+        <p>Try another word, category or language.</p>
+      </div>
       <div class="more-wrap"><button id="more" class="more" hidden>Show more videos</button></div>
-      <p id="status" class="status">Loading videos…</p>
+      <div id="status" class="status">
+        <div class="grid skeleton" aria-hidden="true">
+          <div class="card"><div class="thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+          <div class="card"><div class="thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+          <div class="card"><div class="thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+          <div class="card"><div class="thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+        </div>
+        <p id="statusText" class="sr-only">Loading videos…</p>
+      </div>
     </section>
   </main>
+
+  <!-- Language picker (bottom sheet on phones) -->
+  <dialog id="langSheet" class="sheet" aria-label="Choose language">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2>Choose language</h2>
+      <button class="icon-btn" id="langSheetClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m12 10.6 5-5 1.4 1.4-5 5 5 5-1.4 1.4-5-5-5 5L5.6 17l5-5-5-5L7 5.6l5 5Z"/></svg>
+      </button>
+    </div>
+    <input id="langFilter" class="sheet-search" type="search" placeholder="Find a language" autocomplete="off" aria-label="Find a language" />
+    <div id="langList" class="lang-list"></div>
+  </dialog>
 
   <!-- Shorts: full-screen vertical player, swipe up/down -->
   <section id="shorts" class="shorts" hidden aria-label="Shorts">
@@ -86,13 +141,15 @@
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
       </button>
       <b>Shorts</b>
-      <a id="shortsYt" class="shorts-yt" href="https://www.youtube.com/shorts" target="_blank" rel="noopener">YouTube ↗</a>
       <select id="shortsLang" aria-label="Shorts language"></select>
+      <a id="shortsYt" class="shorts-yt" href="https://www.youtube.com/shorts" target="_blank" rel="noopener" aria-label="Open on YouTube">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+      </a>
     </div>
     <div id="shortsFeed" class="shorts-feed"></div>
     <div class="shorts-arrows">
-      <button id="shortsUp" aria-label="Previous short">▲</button>
-      <button id="shortsDown" aria-label="Next short">▼</button>
+      <button id="shortsUp" aria-label="Previous short"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m12 8-6 6 1.4 1.4 4.6-4.6 4.6 4.6L18 14l-6-6Z"/></svg></button>
+      <button id="shortsDown" aria-label="Next short"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m12 16 6-6-1.4-1.4-4.6 4.6-4.6-4.6L6 10l6 6Z"/></svg></button>
     </div>
   </section>
 
@@ -106,6 +163,14 @@
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17.8 10.2 16 9.5l1.6-.9a3.9 3.9 0 0 0-3.6-7L6.4 5.6a3.9 3.9 0 0 0-.2 6.9l1.8.7-1.6.9a3.9 3.9 0 0 0 3.6 7l7.6-4a3.9 3.9 0 0 0 .2-6.9ZM10 15V9l5 3-5 3Z"/></svg>
       <span>Shorts</span>
     </a>
+    <button id="navLang" type="button">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="m12.9 15.1-2.5-2.5v-.1a17.5 17.5 0 0 0 3.7-6.5H17V4h-7V2H8v2H1v2h11.2c-.7 1.9-1.7 3.8-3.2 5.4-1-1.1-1.8-2.3-2.4-3.4h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5L4 19l5-5 3.1 3.1.8-2Zm5.6-5.1h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12Zm-2.6 7 1.6-4.3 1.6 4.3h-3.2Z"/></svg>
+      <span>Language</span>
+    </button>
+    <button id="navSearch" type="button">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+      <span>Search</span>
+    </button>
   </nav>
 
   <footer class="footer">
@@ -113,6 +178,6 @@
     <p id="updated"></p>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
