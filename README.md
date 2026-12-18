@@ -13,7 +13,10 @@ Christian TV channels, Bible teaching, kids shows and Christian movies.
   Kerala → Malayalam, Brazil → Portuguese). The region lookup uses the free GeoJS service. Visitors can tap
   "Show all languages" or pick any language, and their choice is remembered.
 - **Shorts:** a separate full-screen menu for YouTube Shorts. Swipe up and down on a phone; use the arrows or the
-  keyboard on a computer. Phones get a bottom menu with Home and Shorts.
+  keyboard on a computer.
+- **Phone friendly:** the category and language menus stay pinned at the top while you scroll (the search row
+  slides away and comes back when you scroll up). Phones get a bottom menu with Home, Shorts, Language and Search,
+  a language picker sheet, and the video player stays pinned while you browse "Up next".
 
 ## How it works
 
